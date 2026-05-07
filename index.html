@@ -1,0 +1,455 @@
+Travel Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f5f5f5;
+    overflow-x:hidden;
+}
+
+nav{
+    width:100%;
+    padding:25px 10%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    transition:.4s;
+}
+
+nav.active{
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.logo{
+    color:white;
+    font-size:2rem;
+    font-weight:700;
+}
+
+nav.active .logo{
+    color:#111;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav.active ul li a{
+    color:#111;
+}
+
+nav ul li a:hover{
+    color:#7b68ee;
+}
+
+.hero{
+    width:100%;
+    height:100vh;
+    background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1920&auto=format&fit=crop') center/cover;
+    display:flex;
+    align-items:center;
+    padding:0 10%;
+    position:relative;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    color:white;
+    animation:fadeUp 1s ease;
+}
+
+.hero-content h1{
+    font-size:5rem;
+    line-height:90px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    max-width:500px;
+    line-height:30px;
+    margin-bottom:30px;
+}
+
+.hero-content button{
+    padding:15px 35px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    cursor:pointer;
+    transition:.3s;
+    font-size:1rem;
+}
+
+.hero-content button:hover{
+    transform:translateY(-5px);
+    background:#7b68ee;
+    color:white;
+}
+
+section{
+    padding:100px 10%;
+}
+
+section h2{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:60px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    padding:40px 20px;
+    border-radius:20px;
+    text-align:center;
+    transition:.4s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.1);
+}
+
+.icon{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.destinations{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.destination-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.destination-card img{
+    width:100%;
+    height:450px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.destination-card:hover img{
+    transform:scale(1.1);
+}
+
+.destination-info{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    color:white;
+}
+
+.packages{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.package-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.4s;
+    position:relative;
+}
+
+.package-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.1);
+}
+
+.package-card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.price{
+    position:absolute;
+    top:20px;
+    right:20px;
+    color:white;
+    font-size:2rem;
+    font-weight:bold;
+}
+
+.package-content{
+    padding:20px;
+}
+
+.stars{
+    color:#7b68ee;
+    margin-top:10px;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .hero-content h1{
+        font-size:3rem;
+        line-height:60px;
+    }
+
+    section h2{
+        font-size:2rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Travel</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Package</a></li>
+        <li><a href="#destination">Destination</a></li>
+        <li><a href="#package">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero" id="home">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <h1>Fuel Mind<br>Travel</h1>
+
+        <p>
+            Explore lugares incríveis pelo mundo inteiro com experiências únicas.
+        </p>
+
+        <button id="scrollBtn">Let's Go Now</button>
+    </div>
+
+</section>
+
+<section id="services">
+
+    <h2>Start Your Vacation<br>with Lots of Services!</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🚢</div>
+            <h3>Ship Cruises</h3>
+            <p>150 Properties</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🍜</div>
+            <h3>Food Tours</h3>
+            <p>150 Properties</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌅</div>
+            <h3>Summer Rest</h3>
+            <p>150 Properties</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏔️</div>
+            <h3>Mountain Tours</h3>
+            <p>150 Properties</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="destination">
+
+    <h2>Our Most Popular Destination!</h2>
+
+    <div class="destinations">
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="destination-info">
+                <h3>Machu Picchu</h3>
+                <p>PERU</p>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="destination-info">
+                <h3>Mountain View</h3>
+                <p>SWITZERLAND</p>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="destination-info">
+                <h3>Golden Bridge</h3>
+                <p>USA</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="package">
+
+    <h2>Our Upcoming Tour Package</h2>
+
+    <div class="packages">
+
+        <div class="package-card">
+            <img src="https://images.unsplash.com/photo-1431274172761-fca41d930114?q=80&w=1200&auto=format&fit=crop">
+            <div class="price">$499</div>
+
+            <div class="package-content">
+                <h3>London</h3>
+                <p>4h - 5h</p>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+
+        <div class="package-card">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop">
+            <div class="price">$499</div>
+
+            <div class="package-content">
+                <h3>Dubai</h3>
+                <p>4h - 5h</p>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+
+        <div class="package-card">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200&auto=format&fit=crop">
+            <div class="price">$499</div>
+
+            <div class="package-content">
+                <h3>New York</h3>
+                <p>4h - 5h</p>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const nav = document.querySelector('nav');
+
+window.addEventListener('scroll', ()=>{
+
+    if(window.scrollY > 50){
+        nav.classList.add('active');
+    }
+    else{
+        nav.classList.remove('active');
+    }
+
+});
+
+const btn = document.getElementById('scrollBtn');
+
+btn.addEventListener('click', ()=>{
+
+    document.querySelector('#services').scrollIntoView({
+        behavior:'smooth'
+    });
+
+});
+
+const allCards = document.querySelectorAll('.card, .destination-card, .package-card');
+
+allCards.forEach(card=>{
+
+    card.addEventListener('mousemove', (e)=>{
+
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        card.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(123,104,238,0.2), white)`;
+
+    });
+
+    card.addEventListener('mouseleave', ()=>{
+        card.style.background = 'white';
+    });
+
+});
+
+</script>
+<footer>    <p>        Desenvolvido por <strong>Lucas Gabriel Marques Santana</strong>    </p>    <p>        Faculdade UNINOVE - Análise e Desenvolvimento de Sistemas    </p></footer><style>footer{    background:#111;    color:white;    text-align:center;    padding:40px 20px;    margin-top:50px;}footer p{    margin:10px 0;    font-size:1rem;}</style>
+</body>
+</html>
